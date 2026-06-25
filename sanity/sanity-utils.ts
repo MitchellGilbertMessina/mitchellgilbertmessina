@@ -53,6 +53,11 @@ export async function getHomepageImages() {
     }
   `;
 
-  const data = await client.fetch(query);
-  return data.homepageImages;
+  try {
+    const data = await client.fetch(query);
+    return data?.homepageImages ?? [];
+  } catch (error) {
+    console.error("Failed to fetch homepage images:", error);
+    return [];
+  }
 }
